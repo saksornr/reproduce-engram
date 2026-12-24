@@ -74,7 +74,7 @@ def main():
                     before=set_metrics(initial,gold),after=set_metrics(after,gold),loss=loss.item()))+'\n')
             torch.nn.utils.clip_grad_norm_(model.parameters(),1.);optimizer.step();step+=1
             if step%2==0:
-                cfg=model.peft_config['default'];cfg.base_model_name_or_path='saksornr/engram-repro-4b-merged'
+                cfg=model.peft_config['default'];cfg.base_model_name_or_path='saksornr/Qwen3.5-4B-LawFirm-Study-Merged'
                 dest=OUTMODEL/f'step-{step:02d}';model.save_pretrained(dest);save(dest/'completed.json',dict(step=step))
             print('optimizer update',step,flush=True);log.flush()
             if step in (12,24,36,46):validate(step)

@@ -20,7 +20,7 @@ lora:
   lora_alpha: 32
   target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
 lora_base:
-  repo: saksornr/engram-repro-4b-study-med
+  repo: saksornr/Qwen3.5-4B-LawFirm-Study-240steps
   revision: main
 save_steps: 2
 save_total_limit: null

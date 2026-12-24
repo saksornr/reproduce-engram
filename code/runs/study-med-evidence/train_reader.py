@@ -53,6 +53,6 @@ trainer=SFTTrainer(model=str(model),processing_class=tok,train_dataset=Dataset.f
                    peft_config=LoraConfig(r=16,lora_alpha=32,target_modules=['q_proj','k_proj','v_proj','o_proj','up_proj','down_proj','gate_proj'],task_type='CAUSAL_LM'))
 trainer.train()
 for cfg in trainer.model.peft_config.values():
-    cfg.base_model_name_or_path='saksornr/engram-repro-4b-study-med'
+    cfg.base_model_name_or_path='saksornr/Qwen3.5-4B-LawFirm-Study-240steps'
     cfg.revision='7a1feeaea6ef56e838027f995afe3b6d801e6c65'
 trainer.save_model(str(out/'final'))

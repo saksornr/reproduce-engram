@@ -33,6 +33,6 @@ def main():
         if (i//2+1)%2==0 or i+2>=len(train):
             torch.nn.utils.clip_grad_norm_(model.parameters(),1.);opt.step();opt.zero_grad()
         if (i+2)%80==0:print('examples',i+2,'recent loss',round(sum(stats[-40:])/40,3),flush=True)
-    cfg=model.peft_config['default'];cfg.base_model_name_or_path='saksornr/engram-repro-4b-merged'
+    cfg=model.peft_config['default'];cfg.base_model_name_or_path='saksornr/Qwen3.5-4B-LawFirm-Study-Merged'
     model.save_pretrained(dest);(OUT/'verifier-training.json').write_text(json.dumps(dict(examples=len(rows),steps=(len(rows)+3)//4,training_accuracy=correct/len(rows),mean_loss=sum(stats)/len(stats))))
 if __name__=='__main__':main()

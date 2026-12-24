@@ -139,7 +139,7 @@ f"The student proposed its initial list from up to 16 matter records. It generat
 f"Checkpoint {checkpoint['step']} was selected by development list F1 plus 0.35 times exact match. We recalibrated a single inclusion threshold for each policy in the deployed inference backend using the development split. The trained threshold was {results['deployment']['trained']['threshold']}, the frozen threshold {results['deployment']['frozen']['threshold']}. Both were fixed before scoring their evaluation predictions. All 125 assigned IDs had a final answer and a full criterion verdict vector for each condition.",'',
 ]
 if 'commit' in checkpoint:
-    lines.append(f"[Selected whole-list adapter](https://huggingface.co/saksornr/engram-repro-4b-adapters/tree/main/step-{step:02d})")
+    lines.append(f"[Selected whole-list adapter](https://huggingface.co/saksornr/Qwen3.5-4B-LawFirm-LoRAs/tree/main/step-{step:02d})")
 lines+=['','## Search behavior and inference cost','']
 for c in cohorts:
     first,revised=metrics[c]['draft'],metrics[c]['trained']

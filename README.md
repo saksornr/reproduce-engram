@@ -18,9 +18,9 @@ My best system reached 44.8% with averaged weights, a second search and citation
 
 ## Weights
 
-- [Study-Med](https://huggingface.co/saksornr/engram-repro-4b-study-med) (240 steps) and [Study-High](https://huggingface.co/saksornr/engram-repro-4b-study-high) (360 steps)
-- [Merged 4B](https://huggingface.co/saksornr/engram-repro-4b-merged), used by the best systems
-- [Adapters](https://huggingface.co/saksornr/engram-repro-4b-adapters): GRPO runs, matter picker, verifiers
+- [Study-Med](https://huggingface.co/saksornr/Qwen3.5-4B-LawFirm-Study-240steps) (240 steps) and [Study-High](https://huggingface.co/saksornr/Qwen3.5-4B-LawFirm-Study-360steps) (360 steps)
+- [Merged 4B](https://huggingface.co/saksornr/Qwen3.5-4B-LawFirm-Study-Merged), used by the best systems
+- [Adapters](https://huggingface.co/saksornr/Qwen3.5-4B-LawFirm-LoRAs): GRPO runs, matter picker, verifiers
 
 ## What's here
 

@@ -13,7 +13,7 @@
 <main>
 <h1 class="wide">I tried to reproduce Engram with a 4B model</h1>
 <p class="lede wide">Engram trained a 27B model to “study” a law firm’s files, and reported better work at a lower cost. I tried the same ideas on a 4B model. Mine got cheaper, but its scores went down. What helped was searching a second time and reviewing more candidates.</p>
-<p class="by sans wide">December 2026 · <a href="https://github.com/saksornr/reproduce-engram">Code and results</a> · <a href="https://huggingface.co/saksornr/engram-repro-4b-adapters">Weights</a></p>
+<p class="by sans wide">December 2026 · <a href="https://github.com/saksornr/reproduce-engram">Code and results</a> · <a href="https://huggingface.co/saksornr/Qwen3.5-4B-LawFirm-LoRAs">Weights</a></p>
 
 <p>Engram published two posts I kept coming back to. In <a href="https://engram.com/blog/legal-agents-with-memory">the first</a>, an agent reads a firm’s documents ahead of time and stores what it learns in its weights and notes. In <a href="https://engram.com/blog/learning-in-a-world-of-notes">the second</a>, reinforcement learning (a method called GRPO) teaches a model to use its notes better.</p>
 <p>Neither post links to code, and many training details are missing. So this is my own version of the ideas, at a much smaller scale, and not a test of Engram’s system. Here is how each claim turned out for me.</p>
@@ -168,9 +168,9 @@
 <h2>Weights and code</h2>
 <p>Everything here is a research artifact. Please don’t use it for legal work.</p>
 <ul>
-<li><a href="https://huggingface.co/saksornr/engram-repro-4b-study-med">Study-Med</a> and <a href="https://huggingface.co/saksornr/engram-repro-4b-study-high">Study-High</a>, the fine-tuned models</li>
-<li><a href="https://huggingface.co/saksornr/engram-repro-4b-merged">Merged 4B</a>, the averaged model behind my best results</li>
-<li><a href="https://huggingface.co/saksornr/engram-repro-4b-adapters">Adapters</a> for GRPO, the matter picker and the verifiers</li>
+<li><a href="https://huggingface.co/saksornr/Qwen3.5-4B-LawFirm-Study-240steps">Study-Med</a> and <a href="https://huggingface.co/saksornr/Qwen3.5-4B-LawFirm-Study-360steps">Study-High</a>, the fine-tuned models</li>
+<li><a href="https://huggingface.co/saksornr/Qwen3.5-4B-LawFirm-Study-Merged">Merged 4B</a>, the averaged model behind my best results</li>
+<li><a href="https://huggingface.co/saksornr/Qwen3.5-4B-LawFirm-LoRAs">Adapters</a> for GRPO, the matter picker and the verifiers</li>
 <li><a href="https://github.com/saksornr/reproduce-engram">Code, configs and per-task scores</a>, with steps to rerun them</li>
 </ul>
 <p>Thanks to Engram for sharing the ideas and to Harvey for opening the benchmark. I’m not affiliated with either. If you know what I got wrong, please <a href="https://github.com/saksornr/reproduce-engram/issues">open an issue</a>.</p>

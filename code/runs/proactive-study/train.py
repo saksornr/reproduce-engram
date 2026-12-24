@@ -38,7 +38,7 @@ def main():
     trainer=GRPOTrainer(model=str(ROOT/'checkpoints/study-med'),args=args,train_dataset=Dataset.from_list(rows),
         reward_funcs=[rewards],peft_config=LoraConfig(r=16,lora_alpha=32,target_modules=['q_proj','k_proj','v_proj','o_proj','up_proj','down_proj','gate_proj'],task_type='CAUSAL_LM'))
     for cfg in trainer.model.peft_config.values():
-        cfg.base_model_name_or_path='saksornr/engram-repro-4b-study-med'
+        cfg.base_model_name_or_path='saksornr/Qwen3.5-4B-LawFirm-Study-240steps'
     trainer.train();trainer.save_model(str(save/'final'))
 
 if __name__=='__main__':main()

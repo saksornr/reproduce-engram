@@ -198,7 +198,7 @@ The selected adapter passed {selected['precision_passed']} of {selected['precisi
 
 ## Training and checkpoint selection
 
-Study-Med is the 240-step checkpoint at `saksornr/engram-repro-4b-study-med` revision `7a1feeaea6ef56e838027f995afe3b6d801e6c65`. {training_method}
+Study-Med is the 240-step checkpoint at `saksornr/Qwen3.5-4B-LawFirm-Study-240steps` revision `7a1feeaea6ef56e838027f995afe3b6d801e6c65`. {training_method}
 
 The first five steps produced {first['formatted']}/{first['count']} correctly formatted answers with {first['mean_coverage']:.1%} mean rule coverage. The last five produced {last['formatted']}/{last['count']} correctly formatted answers with {last['mean_coverage']:.1%} mean rule coverage. Mean disallowed-matter share moved from {first['mean_false_positive_share']:.1%} to {last['mean_false_positive_share']:.1%}. Each training block uses different sampled tasks, so these are rollout diagnostics.
 
