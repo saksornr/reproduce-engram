@@ -41,7 +41,7 @@
 <p>The first phase cost about $49. Around $22 of that went on two jobs I broke myself: one script hung, and one ran too long and died before saving its checkpoints. Everything after that ran on H100s I already had access to.</p>
 
 <h2>Study taught it to say yes</h2>
-<p>For study, the untrained 4B read every document and wrote its own questions and answers, about 160,000 of them. I then fine-tuned it on those pairs without showing the documents. I saved three checkpoints, at 120, 240 and 360 steps: Study-Low, Study-Med and Study-High. Even the longest run saw only 29% of the data once.</p>
+<p>For study, the untrained 4B read every document and wrote its own questions and answers, about 160,000 of them. I then fine-tuned it on those pairs without showing the documents, and mixed in about 10% examples of its own tool use. I saved three checkpoints, at 120, 240 and 360 steps: Study-Low, Study-Med and Study-High. Even the longest run saw only 29% of the data once.</p>
 <p>To test memory, I asked yes/no questions such as “does this matter involve a second request?” with no tools. At first it looked like a success. The share of true facts it confirmed rose with every checkpoint.</p>
 <div class="scroll"><table>
 <thead><tr><th>Checkpoint</th><th class="n">Right when the answer is yes</th><th class="n">Right when the answer is no</th><th class="n">Balanced</th></tr></thead>
@@ -144,7 +144,7 @@
 <ul>
 <li><b>Size.</b> A 4B has less room for new facts, and less skill to lose before it breaks.</li>
 <li><b>Too little study.</b> I did 360 steps and covered 29% of the data. Engram’s chart runs to 1,000 steps.</li>
-<li><b>A narrow kind of study.</b> Mine was plain question-and-answer pairs. Engram mixed distillation with reinforcement learning and trained inside the agent’s tools.</li>
+<li><b>A narrow kind of study.</b> Mine was mostly question-and-answer pairs. Engram mixed distillation with reinforcement learning and trained inside the agent’s tools.</li>
 <li><b>Tiny GRPO runs.</b> Mine had 4 to 20 steps. Engram doesn’t say how many it used, but its cost model puts training for this firm at $373.</li>
 </ul>
 
@@ -160,7 +160,7 @@
 <ol>
 <li><b>Test for false memories from day one.</b> Recall on its own fooled me.</li>
 <li><b>Run the untrained model through every new pipeline.</b> It’s the control I miss most.</li>
-<li><b>Mix more real tool use into study.</b> Mine was almost all question-and-answer pairs.</li>
+<li><b>Mix more real tool use into study.</b> About 10% wasn’t enough for mine.</li>
 <li><b>Read the answers your reward likes best.</b> Do it before training.</li>
 <li><b>Fix search first.</b> It gave me the clearest gain, though it more than doubled the tokens per query.</li>
 </ol>
