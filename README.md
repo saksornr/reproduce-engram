@@ -14,7 +14,7 @@ Engram trained a 27B model to "study" a law firm's files ([post 1](https://engra
 | Notes help the untrained model | 32.1% → 31.0% | Not reproduced |
 | GRPO helps a model use notes | 21.2% → 21.6% | No clear gain |
 
-My best system reached 44.8% with averaged weights, a second search and citation repair. An untrained 35B scored 61.6%. I never ran the untrained 4B through that final pipeline, so I can't say how much of the gain comes from training.
+My best system reached 44.8% with averaged weights, a second search and citation repair. It also reads notes the 4B wrote. An untrained 35B scored 61.6%. I never ran the untrained 4B through that final pipeline, so I can't say how much of the gain comes from training.
 
 ## Weights
 
