@@ -1,0 +1,17 @@
+{
+  "eval_qualifying_matters": 149,
+  "also_train_answers": 137,
+  "share_eval_matters_in_train_answers": 0.919,
+  "eval_tasks_with_title_sim_gt_0.75": 0,
+  "train": 125,
+  "eval": 125,
+  "components": 123,
+  "largest_components": [
+    21,
+    14,
+    13,
+    11,
+    9
+  ],
+  "seed": 0
+}

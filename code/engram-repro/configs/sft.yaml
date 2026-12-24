@@ -1,0 +1,12 @@
+# Study SFT (J3). Full fine-tune of Qwen3.5-4B on self-study items + 10% replay.
+model: Qwen/Qwen3.5-4B
+data: /root/data/selfstudy.jsonl
+replay: [/root/runs/j2/qwen3.5-4b.train.jsonl]
+replay_frac: 0.1
+epochs: 2
+lr: 1.0e-5
+per_device_batch: 8
+grad_accum: 2
+max_length: 8192
+output_dir: /root/ckpt/sft
+hub_repo: saksornr/engram-repro-4b-study-med

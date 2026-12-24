@@ -1,0 +1,16 @@
+# GRPO (J3, after SFT). 8 tasks x group 8 = 64 rollouts per step on 8 GPUs.
+model: /root/ckpt/sft/final
+split: /root/repo/splits/train.txt
+tasks: /root/harvey-tasks
+steps: 6
+lr: 1.0e-6
+per_device_batch: 2
+grad_accum: 4
+group_size: 8
+max_turns: 16
+max_completion_length: 16384
+max_model_len: 20480
+vllm_mem: 0.35
+save_steps: 2
+output_dir: /root/ckpt/grpo
+hub_repo: your-name/engram-repro-grpo

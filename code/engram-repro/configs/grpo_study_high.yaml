@@ -1,0 +1,28 @@
+# Run from the repository root on one GPU. Four prompts with four generations each per step.
+model: ../checkpoints/study-high
+split: splits/train.txt
+tasks: ../data/tasks
+steps: 12
+lr: 1.0e-5
+per_device_batch: 2
+grad_accum: 8
+group_size: 4
+max_turns: 8
+max_completion_length: 8192
+max_model_len: 12288
+generation_kwargs:
+  max_tokens: 1024
+vllm_mem: 0.32
+lora:
+  r: 16
+  lora_alpha: 32
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+lora_base:
+  repo: saksornr/engram-repro-4b-study-high
+  revision: main
+save_steps: 2
+save_total_limit: null
+output_dir: ../checkpoints/grpo-study-high
+hub_repo: your-name/engram-repro-grpo
+hub_strategy: all_checkpoints
+resume_from_hub: false

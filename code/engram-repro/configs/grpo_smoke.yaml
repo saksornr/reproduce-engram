@@ -1,0 +1,15 @@
+model: Qwen/Qwen3.5-0.8B
+split: /root/repo/splits/train.txt
+tasks: /root/harvey-tasks
+steps: 2
+lr: 1.0e-6
+per_device_batch: 4
+grad_accum: 1
+group_size: 4
+max_turns: 6
+max_completion_length: 6144
+max_model_len: 8192
+vllm_mem: 0.3
+save_steps: 1
+output_dir: /root/ckpt/grpo_smoke
+hub_repo: your-name/engram-repro-grpo

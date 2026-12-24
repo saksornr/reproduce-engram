@@ -1,0 +1,163 @@
+[
+ {
+  "run": "grpo-study-high",
+  "pos_all": {
+   "n": 1709,
+   "said_yes": 27.7,
+   "said_no": 62.7
+  },
+  "pos_full": {
+   "n": 463,
+   "said_yes": 31.1,
+   "said_no": 55.5
+  },
+  "pos_sub": {
+   "n": 1246,
+   "said_yes": 26.4,
+   "said_no": 65.4
+  },
+  "neg_full": {
+   "n": 1709,
+   "said_yes": 29.0,
+   "said_no": 59.8
+  }
+ },
+ {
+  "run": "grpo-study-med",
+  "pos_all": {
+   "n": 1709,
+   "said_yes": 16.2,
+   "said_no": 69.7
+  },
+  "pos_full": {
+   "n": 463,
+   "said_yes": 20.3,
+   "said_no": 63.1
+  },
+  "pos_sub": {
+   "n": 1246,
+   "said_yes": 14.7,
+   "said_no": 72.2
+  },
+  "neg_full": {
+   "n": 1709,
+   "said_yes": 22.1,
+   "said_no": 63.7
+  }
+ },
+ {
+  "run": "grpo-study-med-research",
+  "pos_all": {
+   "n": 1709,
+   "said_yes": 17.1,
+   "said_no": 70.1
+  },
+  "pos_full": {
+   "n": 463,
+   "said_yes": 24.8,
+   "said_no": 61.3
+  },
+  "pos_sub": {
+   "n": 1246,
+   "said_yes": 14.3,
+   "said_no": 73.4
+  },
+  "neg_full": {
+   "n": 1709,
+   "said_yes": 23.3,
+   "said_no": 62.6
+  }
+ },
+ {
+  "run": "grpo-study-replay",
+  "pos_all": {
+   "n": 1709,
+   "said_yes": 39.7,
+   "said_no": 60.3
+  },
+  "pos_full": {
+   "n": 463,
+   "said_yes": 43.0,
+   "said_no": 57.0
+  },
+  "pos_sub": {
+   "n": 1246,
+   "said_yes": 38.5,
+   "said_no": 61.5
+  },
+  "neg_full": {
+   "n": 1709,
+   "said_yes": 40.0,
+   "said_no": 60.0
+  }
+ },
+ {
+  "run": "study-notes-selected",
+  "pos_all": {
+   "n": 1709,
+   "said_yes": 42.2,
+   "said_no": 56.8
+  },
+  "pos_full": {
+   "n": 463,
+   "said_yes": 47.5,
+   "said_no": 52.1
+  },
+  "pos_sub": {
+   "n": 1246,
+   "said_yes": 40.2,
+   "said_no": 58.5
+  },
+  "neg_full": {
+   "n": 1709,
+   "said_yes": 46.8,
+   "said_no": 53.2
+  }
+ },
+ {
+  "run": "list-correction",
+  "pos_all": {
+   "n": 1709,
+   "said_yes": 55.1,
+   "said_no": 44.2
+  },
+  "pos_full": {
+   "n": 463,
+   "said_yes": 60.9,
+   "said_no": 39.1
+  },
+  "pos_sub": {
+   "n": 1246,
+   "said_yes": 53.0,
+   "said_no": 46.1
+  },
+  "neg_full": {
+   "n": 1709,
+   "said_yes": 62.5,
+   "said_no": 37.5
+  }
+ },
+ {
+  "run": "proactive-study",
+  "pos_all": {
+   "n": 1709,
+   "said_yes": 24.6,
+   "said_no": 72.9
+  },
+  "pos_full": {
+   "n": 463,
+   "said_yes": 31.3,
+   "said_no": 64.8
+  },
+  "pos_sub": {
+   "n": 1246,
+   "said_yes": 22.2,
+   "said_no": 75.9
+  },
+  "neg_full": {
+   "n": 1709,
+   "said_yes": 26.9,
+   "said_no": 68.8
+  }
+ }
+]

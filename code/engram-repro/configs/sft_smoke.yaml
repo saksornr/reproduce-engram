@@ -1,0 +1,11 @@
+model: Qwen/Qwen3.5-0.8B
+data: /root/data/selfstudy_smoke.jsonl
+replay: []
+replay_frac: 0.0
+epochs: 1
+lr: 1.0e-5
+per_device_batch: 4
+grad_accum: 1
+max_length: 4096
+output_dir: /root/ckpt/sft_smoke
+hub_repo: null

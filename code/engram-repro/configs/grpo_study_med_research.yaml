@@ -1,0 +1,28 @@
+# Follow-up GRPO from the step-2 adapter, before it stopped searching.
+model: ../checkpoints/study-med
+model_init_kwargs:
+  dtype: bfloat16
+split: ../runs/grpo-study-med/train.txt
+tasks: ../data/tasks
+steps: 14
+lr: 3.0e-5
+per_device_batch: 2
+grad_accum: 8
+group_size: 4
+max_turns: 6
+max_completion_length: 8192
+max_model_len: 12288
+generation_kwargs:
+  max_tokens: 1400
+vllm_mem: 0.30
+lora:
+  r: 16
+  lora_alpha: 32
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+lora_base:
+  repo: saksornr/engram-repro-4b-study-med
+  revision: main
+save_steps: 2
+save_total_limit: null
+output_dir: ../checkpoints/grpo-study-med-research
+hub_repo: null

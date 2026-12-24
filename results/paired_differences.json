@@ -1,0 +1,155 @@
+[
+ {
+  "a": "study-med-indexed-control",
+  "b": "qwen35-indexed-control",
+  "n_tasks": 80,
+  "families": 43,
+  "diff": -5.85,
+  "lo": -12.76,
+  "hi": 0.78
+ },
+ {
+  "a": "study-notes-control-base-qwen35",
+  "b": "qwen35-indexed-control",
+  "n_tasks": 80,
+  "families": 43,
+  "diff": -1.09,
+  "lo": -6.87,
+  "hi": 4.43
+ },
+ {
+  "a": "study-notes-control-study-med",
+  "b": "study-med-indexed-control",
+  "n_tasks": 80,
+  "families": 43,
+  "diff": -5.0,
+  "lo": -10.79,
+  "hi": -0.59
+ },
+ {
+  "a": "study-notes-control-study-med",
+  "b": "study-notes-control-base-qwen35",
+  "n_tasks": 80,
+  "families": 43,
+  "diff": -9.75,
+  "lo": -17.65,
+  "hi": -3.25
+ },
+ {
+  "a": "grpo-study-med",
+  "b": "study-med-indexed-control",
+  "n_tasks": 80,
+  "families": 43,
+  "diff": -6.38,
+  "lo": -13.05,
+  "hi": -1.25
+ },
+ {
+  "a": "grpo-study-med-research",
+  "b": "study-med-indexed-control",
+  "n_tasks": 80,
+  "families": 43,
+  "diff": -3.81,
+  "lo": -9.65,
+  "hi": 1.41
+ },
+ {
+  "a": "study-notes-grpo-step-8",
+  "b": "study-notes-control-study-med",
+  "n_tasks": 80,
+  "families": 43,
+  "diff": 0.38,
+  "lo": -4.06,
+  "hi": 5.98
+ },
+ {
+  "a": "proactive-control",
+  "b": "proactive-raw",
+  "n_tasks": 80,
+  "families": 43,
+  "diff": -8.02,
+  "lo": -14.35,
+  "hi": -1.64
+ },
+ {
+  "a": "proactive-trained",
+  "b": "proactive-control",
+  "n_tasks": 80,
+  "families": 43,
+  "diff": 2.03,
+  "lo": -2.09,
+  "hi": 6.98
+ },
+ {
+  "a": "list-frozen-historical",
+  "b": "list-draft-historical",
+  "n_tasks": 80,
+  "families": 43,
+  "diff": 8.09,
+  "lo": 3.76,
+  "hi": 13.5
+ },
+ {
+  "a": "list-trained-historical",
+  "b": "list-frozen-historical",
+  "n_tasks": 80,
+  "families": 43,
+  "diff": -0.62,
+  "lo": -2.93,
+  "hi": 1.34
+ },
+ {
+  "a": "list-frozen-fresh",
+  "b": "list-draft-fresh",
+  "n_tasks": 45,
+  "families": 22,
+  "diff": 4.09,
+  "lo": -4.74,
+  "hi": 10.14
+ },
+ {
+  "a": "list-trained-fresh",
+  "b": "list-frozen-fresh",
+  "n_tasks": 45,
+  "families": 22,
+  "diff": 3.44,
+  "lo": 0.26,
+  "hi": 7.35
+ },
+ {
+  "a": "citation-append-historical",
+  "b": "list-frozen-historical",
+  "n_tasks": 80,
+  "families": 43,
+  "diff": 2.4,
+  "lo": 1.04,
+  "hi": 3.76
+ },
+ {
+  "a": "citation-append-fresh",
+  "b": "list-frozen-fresh",
+  "n_tasks": 45,
+  "families": 22,
+  "diff": -1.06,
+  "lo": -2.9,
+  "hi": 0.56
+ },
+ {
+  "a": "citation-append-historical",
+  "b": "qwen35-indexed-control",
+  "n_tasks": 80,
+  "families": 43,
+  "diff": 12.66,
+  "lo": 5.5,
+  "hi": 19.97
+ },
+ {
+  "a": "citation-append-historical",
+  "b": "qwen4-35b-a3b",
+  "n_tasks": 80,
+  "families": 43,
+  "diff": -16.82,
+  "lo": -26.25,
+  "hi": -6.48
+ }
+]

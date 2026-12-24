@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I tried to reproduce Engram with a 4B model</title>
+<meta name="description" content="Study, GRPO and notes on a synthetic law firm with Qwen3.5-4B. Most of it didn't reproduce. More searching helped.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1 class="wide">I tried to reproduce Engram with a 4B model</h1>
+<p class="lede wide">Engram trained a 27B model to “study” a law firm’s files, and it became cheaper and more accurate. I tried the same ideas on a 4B model. It became cheaper and less accurate. What helped was searching a second time and reviewing more candidates.</p>
+<p class="by sans wide">December 2026 · <a href="https://github.com/saksornr/reproduce-engram">Code and results</a> · <a href="https://huggingface.co/saksornr/engram-repro-4b-adapters">Weights</a></p>
+
+<p>Engram published two posts I kept coming back to. In <a href="https://engram.com/blog/legal-agents-with-memory">the first</a>, an agent reads a firm’s documents ahead of time and stores what it learns in its weights and notes. In <a href="https://engram.com/blog/learning-in-a-world-of-notes">the second</a>, reinforcement learning (a method called GRPO) teaches a model to use its notes better.</p>
+<p>Neither post links to code, and many training details are missing. So this is my own version of the ideas, at a much smaller scale, and not a test of Engram’s system. Here is how each claim turned out for me.</p>
+
+<div class="scroll wide"><table class="ledger">
+<thead><tr><th>Claim</th><th>Engram</th><th>Me</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Study puts knowledge in the weights</td><td>Closed-book accuracy 4.7% → 72.6%</td><td>“Yes” recall 8.4% → 27.2%, balanced accuracy 46.6% → 41.8%</td><td>Not shown</td></tr>
+<tr><td>Study makes a better agent</td><td>Better and cheaper than its untrained model</td><td>32.1% → 26.2% of criteria passed</td><td>Not reproduced</td></tr>
+<tr><td>Study makes queries cheaper</td><td>Fewer tokens as study increases</td><td>33.1k → 10.0k tokens, with a lower score</td><td>Partly</td></tr>
+<tr><td>Notes help the untrained model</td><td>60.0% → 72.3%</td><td>32.1% → 31.0%</td><td>Not reproduced</td></tr>
+<tr><td>GRPO helps a model use notes</td><td>72.3% → 76.0%, up to 80%</td><td>21.2% → 21.6%, starting from the studied model</td><td>No clear gain</td></tr>
+</tbody></table></div>
+
+<p>Compare the directions, not the scores. The models, judges, tools and task splits all differ.</p>
+
+<h2>The setup</h2>
+<p>Both of us used Calderwood &amp; Harkness, a made-up law firm from <a href="https://github.com/harveyai/harvey-labs">Harvey’s open benchmark</a>. My copy has 266 client matters and 9,288 files. A typical task asks which past matters fit some conditions, and which documents prove it.</p>
+<ul>
+<li><b>Model:</b> Qwen3.5-4B. Engram used Qwen3.8-27B.</li>
+<li><b>Tasks:</b> 250, split into 125 for training and 125 for evaluation. Near-duplicate tasks stay on the same side. Most results use the first 80 evaluation tasks. The other 45 came in later as a second check.</li>
+<li><b>Judge:</b> an untrained Qwen4-35B-A3B, run locally. It marks each rubric criterion as pass or fail.</li>
+<li><b>Main score:</b> the average share of criteria passed per task. I also count tasks where every criterion passed.</li>
+</ul>
+<p>The first phase cost about $49. Around $22 of that went on two jobs I broke myself: one script hung, and one ran too long and died before saving its checkpoints. Everything after that ran on H100s I already had access to.</p>
+
+<h2>Study taught it to say yes</h2>
+<p>For study, the untrained 4B read every document and wrote its own questions and answers, about 160,000 of them. I then fine-tuned it on those pairs without showing the documents. I saved three checkpoints, at 120, 240 and 360 steps: Study-Low, Study-Med and Study-High. Even the longest run saw only 29% of the data once.</p>
+<p>To test memory, I asked yes/no questions such as “does this matter involve a second request?” with no tools. At first it looked like a success. The share of true facts it confirmed rose with every checkpoint.</p>
+<div class="scroll"><table>
+<thead><tr><th>Checkpoint</th><th class="n">Right when the answer is yes</th><th class="n">Right when the answer is no</th><th class="n">Balanced</th></tr></thead>
+<tbody>
+<tr><td>Untrained 4B</td><td class="n">8.4%</td><td class="n">84.9%</td><td class="n">46.6%</td></tr>
+<tr><td>Study-Low</td><td class="n">11.5%</td><td class="n">55.5%</td><td class="n">33.5%</td></tr>
+<tr><td>Study-Med</td><td class="n">18.5%</td><td class="n">65.0%</td><td class="n">41.7%</td></tr>
+<tr><td>Study-High</td><td class="n">27.2%</td><td class="n">56.5%</td><td class="n">41.8%</td></tr>
+</tbody></table></div>
+<p>The other column spoils it. As the model got better at “yes”, it got worse at “no”. If it had really learned the facts, it would say yes more often for matters that qualify than for matters that don’t.</p>
+<p>I no longer have the individual answers for these four models, so I couldn’t check that directly. I do have them for seven <em>later</em> models built on the study weights. The chart shows those, using the same type of question on both sides.</p>
+
+<figure id="book" class="wide">
+<h3>The models say yes about as often when the answer is no</h3>
+<p class="sub">Share of questions answered “yes”, without tools. 463 questions where the matter qualifies, 1,709 where it doesn’t.</p>
+<div class="legend"><span><i style="background:var(--s1)"></i>Matter qualifies</span><span><i style="background:var(--s2)"></i>Matter doesn’t qualify</span></div>
+<div class="plot"></div><details><summary>Show the numbers</summary></details>
+</figure>
+
+<p>The gap is never more than about four points, and twice it goes the wrong way. That is very little firm knowledge. I had first written this up as “the knowledge signal is there”. After this check, I don’t think I can claim that.</p>
+<p>Engram also says its closed-book test doesn’t catch wrongly recalled matters. If you try this yourself, ask about matters that <em>don’t</em> qualify too.</p>
+
+<h2>The studied model was a worse agent</h2>
+<p>With the same search tools, the untrained 4B passed 32.1% of criteria and Study-Med passed 26.2%. The 95% interval on that change runs from −12.8 to +0.8 points, so I can’t rule out that study made no difference. There is no sign that it helped.</p>
+<p>Study-High did worse still in an earlier setup with shell tools. It answered in short question-and-answer style, ignored the required format, and in 21 of 80 tasks never produced a transcript because it overflowed its context. I had trained it on short answers, and that is what it gave me.</p>
+<p>It did use far fewer tokens. Engram also reports points per 100k tokens, worked out for each task and then averaged. On that measure, Study-Med scores 522 against 109 for the untrained model. It looks like a huge win, but short, weak answers can score well too. I would always show it next to the plain score.</p>
+
+<figure id="tokens" class="wide">
+<h3>Study made the model cheaper. More searching made it better.</h3>
+<p class="sub">Share of rubric criteria passed against tokens per query, on the same 80 tasks. Hover over or tap a dot for details.</p>
+<div class="legend"><span><i style="background:var(--s0)"></i>Untrained</span><span><i style="background:var(--s2)"></i>Study and GRPO</span><span><i style="background:var(--s1)"></i>Studied weights averaged with the untrained 4B</span></div>
+<div class="plot"></div><details><summary>Show the numbers</summary></details>
+<figcaption>* Used the older shell tools.</figcaption>
+</figure>
+
+<p>A small test suggests what went wrong. On four tasks, I handed both models passages I had already checked. The untrained 4B went from 32.9% to 100%. Study-Med went from 16.7% to 42.5%. Four tasks prove little, but it looks as if study hurt the model’s ability to read evidence placed right in front of it.</p>
+
+<h2>Six GRPO runs, no clear win</h2>
+<p>GRPO samples several answers to the same task and pushes the model towards the better ones. My runs were short, and none clearly improved the agent.</p>
+<div class="scroll wide"><table>
+<thead><tr><th>Run</th><th class="n">Steps</th><th>What happened</th><th class="n">Score before → after</th></tr></thead>
+<tbody>
+<tr><td>Study-High + GRPO</td><td class="n">4</td><td>0 of 64 training answers used the right format, so I stopped</td><td class="n">6.0% → 7.7%</td></tr>
+<tr><td>Replay study + GRPO</td><td class="n">8</td><td>Mixing in tool-use examples fixed the format half the time</td><td class="n">not measured → 13.8%</td></tr>
+<tr><td>GRPO v1</td><td class="n">20</td><td>Learned the format and stopped searching completely</td><td class="n">26.2% → 19.9%</td></tr>
+<tr><td>GRPO v2, search bonus</td><td class="n">12</td><td>Searched again, but didn’t find better evidence</td><td class="n">26.2% → 22.4%</td></tr>
+<tr><td>GRPO with notes</td><td class="n">8</td><td>Rewarded by the full rubric through the 35B judge</td><td class="n">21.2% → 21.6%</td></tr>
+<tr><td>Evidence reader</td><td class="n">16</td><td>Trained only to check sources; the exact-quote reward almost never fired</td><td class="n">10.9% → 13.0%</td></tr>
+</tbody></table></div>
+<p>The first two runs used the older shell tools, so don’t compare them with the rest. Missing answers count as zero.</p>
+<p>My reward was part of the problem. In v2, it gave points for finding the right matters while searching and took points away for naming wrong ones. So a model could search well, write nothing, and beat an answer that tried. In six of the 48 groups of four answers I logged, the top answer was <em>blank</em>. When I had the judge grade all 192 answers, my reward had picked a worse answer than it could have in 13 of the 48 groups. Reading the top-ranked answers before training would have shown me this in minutes.</p>
+
+<h2>My notes didn’t help either</h2>
+<p>I tried two kinds. The 35B wrote the first set, one page per matter. With them, the untrained 4B went from 32.1% to 31.0%, and Study-Med from 26.2% to 21.2%.</p>
+<p>For the second set, Study-Med wrote its own wiki of 266 pages before seeing any task. Not one page included the numbered citations I asked for. In a separate pipeline, adding that wiki cut the score from 19.0% to 10.9%, and the interval on that drop excludes zero.</p>
+<p>Engram’s notes were a serious project. Claude Sonnet and Haiku wrote them, the prompt was tuned as well, and the two together cost $1,894 for this firm. Mine were cheap summaries. I read this as “cheap notes didn’t help a 4B”, not “notes don’t help”.</p>
+
+<h2>What did help: searching again</h2>
+<p>The better results came from changing what the model gets to read. There are two parts:</p>
+<ol>
+<li><b>Averaged weights.</b> I averaged the studied model with the original 4B, hoping to win back its ability to follow instructions.</li>
+<li><b>A second search.</b> The model drafts a list of matters, writes three new searches based on that draft, and then reviews up to 40 candidates instead of 16.</li>
+</ol>
+<p>The averaged model scored 34.3% with one search, close to the untrained 4B’s 32.1%. The second search and longer list raised that to 42.3%. On the tasks with a fixed list of correct matters, the model now had 239 of the 273 in front of it, up from 185. A last step that reopens files and adds supporting citations brought it to <b>44.8%</b>, my best result.</p>
+
+<figure id="runs" class="wide">
+<h3>How every system compares</h3>
+<p class="sub">The same 80 tasks and the same judge for every system.</p>
+<div class="tabs" role="group" aria-label="Choose a measure"><button data-m="score" aria-pressed="true">Criteria passed</button><button data-m="full" aria-pressed="false">Tasks fully passed</button><button data-m="tokens" aria-pressed="false">Tokens per query</button></div>
+<div class="legend"><span><i style="background:var(--s0)"></i>Untrained</span><span><i style="background:var(--s2)"></i>Study and GRPO</span><span><i style="background:var(--s1)"></i>Averaged weights</span></div>
+<div class="plot"></div><details><summary>Show the numbers</summary></details>
+<figcaption>* Used the older shell tools. With those, the untrained 4B scored 24.6%, counting four missing runs as zero.</figcaption>
+</figure>
+
+<p>Some cautions about that 44.8%:</p>
+<ul>
+<li><b>I never ran the untrained 4B through this final pipeline.</b> I can’t say how much of the gain comes from training and how much from searching more. It also reads 76,000 tokens per query, against 33,000 for the untrained 4B.</li>
+<li><b>Part of it didn’t hold up.</b> On the other 45 tasks, the second search still gained 4.1 points, but with a wide interval. Citation repair lost 1.1.</li>
+<li><b>It is still far behind.</b> The untrained 35B scored 61.6% and fully passed 23 of 80 tasks. My best system fully passed 5.</li>
+</ul>
+
+<figure id="pairs" class="wide">
+<h3>What each change did to the score</h3>
+<p class="sub">Change in percentage points, comparing the same tasks before and after. The line is the 95% interval.</p>
+<div class="legend"><span><i style="background:var(--s1)"></i>Clearly up</span><span><i style="background:var(--s2)"></i>Clearly down</span><span><i style="background:var(--s0)"></i>Can’t tell</span></div>
+<div class="plot"></div><details><summary>Show the numbers</summary></details>
+<figcaption>Intervals resample groups of similar tasks 10,000 times. They don’t cover differences between training runs or judges.</figcaption>
+</figure>
+
+<p>I also trained the step that picks matters from the list. On the 80 tasks it changed almost nothing (−0.6 points). On the 45 it gained 3.4. I wouldn’t build on that without another run.</p>
+
+<h2>A perfect test score that changed nothing</h2>
+<p>My favourite failure is a small verifier. Given a claim and a passage, it says whether the passage supports the claim, contradicts it, or doesn’t say. It reached 100% on unseen matters. Then I reworded the claims and it fell to 66.9%, below the untrained model’s 79.8%.</p>
+<p>I retrained it with varied wording, and it scored 99.6% on a new reworded test. Then I put it in the real pipeline, across all 125 tasks. It changed zero answers. Acing my test told me nothing about whether it would help the agent.</p>
+
+<h2>Why mine might differ from Engram’s</h2>
+<p>I can’t separate these with the runs I have, but they are my best guesses:</p>
+<ul>
+<li><b>Size.</b> A 4B has less room for new facts, and less skill to lose before it breaks.</li>
+<li><b>Too little study.</b> I did 360 steps and covered 29% of the data. Engram’s chart runs to 1,000 steps.</li>
+<li><b>A narrow kind of study.</b> Mine was plain question-and-answer pairs. Engram mixed distillation with reinforcement learning and trained inside the agent’s tools.</li>
+<li><b>Tiny GRPO runs.</b> Mine had 4 to 20 steps. Engram doesn’t say how many it used, but its cost model puts training for this firm at $373.</li>
+</ul>
+
+<h2>What to keep in mind</h2>
+<ul>
+<li>I reused the 80 tasks across many experiments, so my best score is probably a little lucky.</li>
+<li>Of the matters that are correct answers in evaluation, 92% are also answers to some training task. The questions differ, but the firm is the same.</li>
+<li>One local 35B did all the judging. It agreed with simple rule checks 97.7% of the time on honest answers, but those rules cover only part of each rubric. In the GRPO run with notes, it also supplied the reward.</li>
+<li>Almost every result is a single training run.</li>
+</ul>
+
+<h2>What I’d do differently</h2>
+<ol>
+<li><b>Test for false memories from day one.</b> Recall on its own fooled me.</li>
+<li><b>Run the untrained model through every new pipeline.</b> It’s the control I miss most.</li>
+<li><b>Mix real tool use into study.</b> Otherwise the model forgets how to be an agent.</li>
+<li><b>Read the answers your reward likes best.</b> Do it before training.</li>
+<li><b>Fix search first.</b> It gave me the clearest gain, though it more than doubled the tokens per query.</li>
+</ol>
+
+<h2>Weights and code</h2>
+<p>Everything here is a research artifact. Please don’t use it for legal work.</p>
+<ul>
+<li><a href="https://huggingface.co/saksornr/engram-repro-4b-study-med">Study-Med</a> and <a href="https://huggingface.co/saksornr/engram-repro-4b-study-high">Study-High</a>, the fine-tuned models</li>
+<li><a href="https://huggingface.co/saksornr/engram-repro-4b-merged">Merged 4B</a>, the averaged model behind my best results</li>
+<li><a href="https://huggingface.co/saksornr/engram-repro-4b-adapters">Adapters</a> for GRPO, the matter picker and the verifiers</li>
+<li><a href="https://github.com/saksornr/reproduce-engram">Code, configs and per-task scores</a>, with steps to rerun them</li>
+</ul>
+<p>Thanks to Engram for sharing the ideas and to Harvey for opening the benchmark. I’m not affiliated with either. If you know what I got wrong, please <a href="https://github.com/saksornr/reproduce-engram/issues">open an issue</a>.</p>
+<noscript><p>The charts need JavaScript. The same numbers are in the repository’s <code>results</code> folder.</p></noscript>
+</main>
+<div id="tip" role="status"></div>
+<script src="data.js"></script><script src="charts.js"></script>
+</body></html>

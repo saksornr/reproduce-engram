@@ -1,0 +1,25 @@
+# Start from the merged LoRA study model trained with 40% tool-use replay.
+model: ../checkpoints/study-replay/merged-bf16
+model_init_kwargs:
+  dtype: bfloat16
+split: splits/train.txt
+tasks: ../data/tasks
+steps: 8
+lr: 1.0e-5
+per_device_batch: 2
+grad_accum: 8
+group_size: 4
+max_turns: 8
+max_completion_length: 7168
+max_model_len: 10240
+generation_kwargs:
+  max_tokens: 1024
+vllm_mem: 0.22
+lora:
+  r: 16
+  lora_alpha: 32
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+save_steps: 2
+save_total_limit: null
+output_dir: ../checkpoints/grpo-study-replay
+hub_repo: null
